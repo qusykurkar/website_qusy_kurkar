@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gardens | قائمة المهام ودفتر النبات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="main-content">
+    <header>
+        <a href="index.html" class="logo">🌿 <span>GARDENS</span></a>
+        <nav><ul><li><a href="index.html">الرئيسية</a></li><li><a href="oddbox.html">Oddbox</a></li><li><a href="flourish.html">Flourish</a></li><li><a href="cottage.html">Cottage</a></li><li><a href="greenhouse.html">البيوت البلاستيكية</a></li><li><a href="checklist.html">قائمة المهام</a></li><li><a href="activities.html">الأنشطة</a></li><li><a href="jobs.html">الوظائف</a></li><li><a href="blog.html">المدونة</a></li><li><a href="contact.html">اتصل بنا</a></li></ul></nav>
+        <div class="a11y-controls"><button class="btn-small" onclick="document.getElementById('main-content').classList.toggle('high-contrast')">تباين</button><button class="btn-small" onclick="document.getElementById('main-content').classList.toggle('large-text')">خط+</button></div>
+    </header>
+    <main>
+        <section class="page-section page-alt">
+            <div class="title-box"><h2>06. قائمة المهام ودفتر النبات</h2><p>تابع تقدم عملك يوماً بيوم</p></div>
+            <div class="grid-3" style="grid-template-columns: 1fr 1fr;">
+                <div class="checklist-box">
+                    <h4>قائمة تحقق شهر مارس 📅</h4>
+                    <div class="checklist-item"><input type="checkbox" class="check-box"> تنظيف التربة القديمة.</div>
+                    <div class="checklist-item"><input type="checkbox" class="check-box"> زراعة بذور الزهور البرية.</div>
+                    <div class="checklist-item"><input type="checkbox" class="check-box"> فحص رطوبة البيت البلاستيكي.</div>
+                    <div class="checklist-item"><input type="checkbox" class="check-box"> تقليم أغصان الأشجار الجافة.</div>
+                </div>
+                <div>
+                    <h4>دفتر ملاحظات النبات 🗒️</h4>
+                    <p>سجل هنا ملاحظاتك حول نمو نباتاتك هذا الأسبوع:</p>
+                    <textarea id="plantDiary" class="diary-area" rows="6" placeholder="اليوم بدأت بذور الطماطم بالظهور..."></textarea>
+                    <button class="submit-btn" style="margin-top: 10px;" onclick="saveDiaryNote()">حفظ الملاحظة</button>
+                    <p id="saveMsg" style="color: green; margin-top: 8px;"></p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer><div class="footer-grid"><div class="footer-col"><h4>GARDENS</h4><p>نحن نحول المدن إلى غابات منتجة عبر تمكين الأفراد من الزراعة في منازلهم بأبسط الطرق.</p></div><div class="footer-col"><h4>روابط سريعة</h4><ul><li><a href="index.html">الرئيسية</a></li><li><a href="oddbox.html">المتجر</a></li><li><a href="jobs.html">الوظائف</a></li></ul></div><div class="footer-col"><h4>معلومات التواصل</h4><p>📍 الأردن، عمان - شارع المدينة</p><p>📞 07XXXXXXXX</p><p>📧 hello@gardens.jo</p></div></div><p style="border-top: 1px solid #333; padding-top: 20px; font-size: 0.8rem;">جميع الحقوق محفوظة &copy; 2026 | تصميم وإعداد الطالب: **محمد نائل** - مشروع BTEC Unit 6</p></footer>
+    <script>
+        function saveDiaryNote() {
+            const note = document.getElementById('plantDiary').value;
+            if(note.trim()) {
+                localStorage.setItem('gardens_diary_note', note);
+                document.getElementById('saveMsg').innerText = 'تم حفظ الملاحظة بنجاح!';
+                setTimeout(() => { document.getElementById('saveMsg').innerText = ''; }, 2000);
+            } else {
+                document.getElementById('saveMsg').innerText = 'الرجاء كتابة ملاحظة قبل الحفظ.';
+                setTimeout(() => { document.getElementById('saveMsg').innerText = ''; }, 2000);
+            }
+        }
+        window.onload = function() {
+            const savedNote = localStorage.getItem('gardens_diary_note');
+            if(savedNote) document.getElementById('plantDiary').value = savedNote;
+        }
+    </script>
+    <script src="js/main.js"></script>
+</body>
+</html>
