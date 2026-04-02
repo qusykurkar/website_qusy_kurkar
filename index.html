@@ -4,24 +4,129 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gardens | المنصة الشاملة لخدمات البستنة</title>
+    
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        /* [1] المتغيرات والأساسيات - CSS Variables */
+        :root {
+            --primary: #2d6a4f;
+            --secondary: #40916c;
+            --accent: #d4a373;
+            --light-bg: #f8faf8;
+            --dark-forest: #1b4332;
+            --text-dark: #2d3436;
+            --white: #ffffff;
+            --shadow-lg: 0 15px 35px rgba(0,0,0,0.1);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* ميزات إمكانية الوصول (Accessibility) */
+        .high-contrast { background-color: #000 !important; color: #ffff00 !important; }
+        .high-contrast .page-section, .high-contrast header { background: #222 !important; border: 1px solid #fff; }
+        .large-text { font-size: 1.2rem !important; }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; scroll-behavior: smooth; }
+        body { background-color: var(--light-bg); color: var(--text-dark); overflow-x: hidden; }
+
+        /* [2] الهيدر (Navigation) */
+        header {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 15px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            position: fixed; width: 100%; top: 0; z-index: 2000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo { font-size: 1.6rem; font-weight: 900; color: var(--primary); text-decoration: none; display: flex; align-items: center; gap: 8px; cursor: pointer; }
+
+        nav ul { display: flex; list-style: none; gap: 15px; flex-wrap: wrap; }
+        nav a { color: var(--text-dark); text-decoration: none; font-weight: 700; font-size: 0.85rem; padding: 5px 10px; border-radius: 5px; transition: var(--transition); cursor: pointer; }
+        nav a:hover { background: var(--primary); color: white; }
+
+        .a11y-controls { display: flex; gap: 8px; }
+        .btn-small { padding: 4px 8px; border: 1px solid #ddd; background: #fff; cursor: pointer; border-radius: 4px; font-size: 0.75rem; }
+
+        /* [3] تنسيق الصفحات (Sections) - كل صفحة على حدة */
+        .page-section {
+            padding: 100px 8% 60px;
+            min-height: 100vh;
+            display: none; /* كل الصفحات مخفية في البداية */
+            flex-direction: column;
+            justify-content: center;
+            opacity: 1 !important;
+            transform: none !important;
+        }
+        .page-section.active-page {
+            display: flex; /* الصفحة النشطة فقط تظهر */
+        }
+        .page-alt { background: #f0f7f4; }
+        
+        .title-box { text-align: center; margin-bottom: 50px; }
+        .title-box h2 { font-size: 2.8rem; color: var(--dark-forest); position: relative; padding-bottom: 15px; }
+        .title-box h2::after { content: ''; width: 60px; height: 4px; background: var(--accent); position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); }
+
+        /* [4] الجريد والكروت (Grids & Cards) */
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .card { background: white; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-lg); transition: var(--transition); border: 1px solid #eee; position: relative; }
+        .card:hover { transform: translateY(-10px); }
+        .card img { width: 100%; height: 220px; object-fit: cover; }
+        .card-body { padding: 25px; }
+        .price-tag { font-size: 1.5rem; color: var(--primary); font-weight: 900; margin: 15px 0; }
+
+        /* [5] ميزات خاصة بالمحتوى المطلوب */
+        .checklist-item { display: flex; align-items: center; gap: 15px; background: white; padding: 15px; border-radius: 12px; margin-bottom: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.02); }
+        .check-box { width: 22px; height: 22px; cursor: pointer; }
+
+        .diary-area { width: 100%; padding: 20px; border-radius: 15px; border: 2px dashed var(--accent); font-size: 1.1rem; margin-top: 20px; }
+
+        .jobs-table { width: 100%; border-collapse: collapse; background: white; border-radius: 15px; overflow: hidden; }
+        .jobs-table th, .jobs-table td { padding: 18px; text-align: right; border-bottom: 1px solid #f0f0f0; }
+        .jobs-table th { background: var(--primary); color: white; }
+
+        /* [6] الفورم (Contact Form) */
+        .contact-container { background: white; padding: 40px; border-radius: 30px; box-shadow: var(--shadow-lg); max-width: 800px; margin: 0 auto; }
+        .form-row { display: flex; gap: 20px; margin-bottom: 20px; }
+        .input-group { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+        input, select, textarea { padding: 14px; border: 1px solid #ddd; border-radius: 10px; font-size: 1rem; }
+        .submit-btn { background: var(--primary); color: white; padding: 15px 30px; border: none; border-radius: 10px; font-weight: 800; cursor: pointer; width: 100%; transition: 0.3s; }
+        .submit-btn:hover { background: var(--dark-forest); }
+
+        /* [7] الفوتر (Footer) */
+        footer { background: #111; color: #999; padding: 60px 8% 30px; text-align: center; margin-top: 0; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px; text-align: right; }
+        .footer-col h4 { color: white; margin-bottom: 20px; }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 10px; }
+        .footer-col a { color: #999; text-decoration: none; }
+        .footer-col a:hover { color: white; }
+
+        /* التجاوب مع الجوال */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            header { flex-direction: column; padding: 10px; }
+            nav ul { gap: 8px; margin-top: 10px; }
+            .page-section { padding-top: 150px; }
+            .form-row { flex-direction: column; }
+        }
+    </style>
 </head>
 <body id="main-content">
+
     <header>
-        <a href="index.html" class="logo">🌿 <span>GARDENS</span></a>
+        <div class="logo" onclick="navigateTo('page1')">🌿 <span>GARDENS</span></div>
         <nav>
             <ul>
-                <li><a href="index.html">الرئيسية</a></li>
-                <li><a href="oddbox.html">Oddbox</a></li>
-                <li><a href="flourish.html">Flourish</a></li>
-                <li><a href="cottage.html">Cottage</a></li>
-                <li><a href="greenhouse.html">البيوت البلاستيكية</a></li>
-                <li><a href="checklist.html">قائمة المهام</a></li>
-                <li><a href="activities.html">الأنشطة</a></li>
-                <li><a href="jobs.html">الوظائف</a></li>
-                <li><a href="blog.html">المدونة</a></li>
-                <li><a href="contact.html">اتصل بنا</a></li>
+                <li><a onclick="navigateTo('page1')">الرئيسية</a></li>
+                <li><a onclick="navigateTo('page2')">Oddbox</a></li>
+                <li><a onclick="navigateTo('page3')">Flourish</a></li>
+                <li><a onclick="navigateTo('page4')">Cottage</a></li>
+                <li><a onclick="navigateTo('page5')">البيوت البلاستيكية</a></li>
+                <li><a onclick="navigateTo('page6')">قائمة المهام</a></li>
+                <li><a onclick="navigateTo('page7')">الأنشطة</a></li>
+                <li><a onclick="navigateTo('page8')">الوظائف</a></li>
+                <li><a onclick="navigateTo('page9')">المدونة</a></li>
+                <li><a onclick="navigateTo('page10')">اتصل بنا</a></li>
             </ul>
         </nav>
         <div class="a11y-controls">
@@ -30,15 +135,250 @@
         </div>
     </header>
 
-    <main>
-        <section class="page-section" style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&q=80&w=1500'); background-size: cover; color: white;">
-            <div style="text-align: center;">
-                <h1 style="font-size: 3.5rem; margin-bottom: 20px;">مرحباً بكم في عالم Gardens</h1>
-                <p style="font-size: 1.4rem; max-width: 800px; margin: 0 auto 30px;">نحن هنا لمساعدتكم في تحويل مساحاتكم الصغيرة إلى حدائق منتجة وجميلة عبر نظام اشتراكات ذكي وتعليمي.</p>
-                <a href="oddbox.html" class="submit-btn" style="width: auto; padding: 15px 50px; text-decoration: none; display: inline-block;">استكشف الصناديق</a>
+    <!-- ==================== الصفحة 1: الرئيسية ==================== -->
+    <section id="page1" class="page-section" style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&q=80&w=1500'); background-size: cover; color: white;">
+        <div style="text-align: center;">
+            <h1 style="font-size: 3.5rem; margin-bottom: 20px;">مرحباً بكم في عالم Gardens</h1>
+            <p style="font-size: 1.4rem; max-width: 800px; margin: 0 auto 30px;">نحن هنا لمساعدتكم في تحويل مساحاتكم الصغيرة إلى حدائق منتجة وجميلة عبر نظام اشتراكات ذكي وتعليمي.</p>
+            <a class="submit-btn" style="width: auto; padding: 15px 50px; text-decoration: none; display: inline-block; cursor: pointer;" onclick="navigateTo('page2')">استكشف الصناديق</a>
+        </div>
+    </section>
+
+    <!-- ==================== الصفحة 2: Oddbox ==================== -->
+    <section id="page2" class="page-section page-alt">
+        <div class="title-box">
+            <h2>02. صندوق Oddbox</h2>
+            <p>المنتجات الغريبة والجميلة</p>
+        </div>
+        <div class="grid-3" style="grid-template-columns: 1fr 1fr; align-items: center;">
+            <img src="https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e?auto=format&fit=crop&q=80&w=800" style="width: 100%; border-radius: 30px;" alt="Oddbox Veg">
+            <div>
+                <h3>لماذا نختار Oddbox؟</h3>
+                <p>هذا الصندوق مخصص لإنقاذ الخضروات غير التقليدية التي رفضتها محلات السوبر ماركت بسبب شكلها أو حجمها. نحن نؤمن أن الجمال في الطعم والفائدة!</p>
+                <ul style="margin: 20px 30px;">
+                    <li>شحن أسبوعي طازج لباب بيتك.</li>
+                    <li>بذور خضروات موسمية للزراعة.</li>
+                    <li>تقليل الهدر الغذائي العالمي.</li>
+                </ul>
+                <div class="price-tag">12.00 د.أ / أسبوع</div>
+                <button class="submit-btn" onclick="alert('تم اختيار اشتراك Oddbox! شكراً لك')">اشترك في Oddbox</button>
             </div>
-        </section>
-    </main>
+        </div>
+    </section>
+
+    <!-- ==================== الصفحة 3: Flourish ==================== -->
+    <section id="page3" class="page-section">
+        <div class="title-box">
+            <h2>03. صندوق Flourish</h2>
+            <p>للمزارع المحترف والمهتم بالبيئة</p>
+        </div>
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-body">
+                    <h3>أربعة صناديق في السنة 📦</h3>
+                    <p>صندوق موسمي متكامل يحتوي على كل ما تحتاجه للزراعة الاحترافية.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <h3>منتجات عناية طبيعية 🧼</h3>
+                    <p>يحتوي الصندوق على صابون مصنوع يدويًا لم يجر اختباره على الحيوانات (Cruelty-Free).</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <h3>أدوات زراعية متكاملة 🛠️</h3>
+                    <p>صواني بذور، علبة ري يدوية، خيوط، وعلامات بذور خشبية.</p>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 40px;">
+            <div class="price-tag">45.00 د.أ / سنوياً</div>
+            <button class="submit-btn" style="width: 300px;" onclick="alert('تم اختيار باقة Flourish السنوية!')">اطلب Flourish الآن</button>
+        </div>
+    </section>
+
+    <!-- ==================== الصفحة 4: Cottage ==================== -->
+    <section id="page4" class="page-section page-alt">
+        <div class="title-box">
+            <h2>04. صندوق الكوخ Cottage</h2>
+            <p>سحر الزهور البرية في منزلك</p>
+        </div>
+        <div class="grid-3">
+            <div style="grid-column: span 2;">
+                <p style="font-size: 1.2rem; margin-bottom: 20px;">استمتع بجمال الطبيعة الريفية مع صندوق الكوخ الشهري. نوفر لك بذور زهور برية نادرة مع بطاقات حقائق ومعلومات فنية حول كل نوع.</p>
+                <div class="checklist-item">✨ بذور زهور برية أصلية.</div>
+                <div class="checklist-item">✨ بطاقات تعليمية ملونة.</div>
+                <div class="checklist-item">✨ خيوط طبيعية وعلامات خشبية.</div>
+            </div>
+            <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&q=80&w=400" style="border-radius: 20px; width:100%;" alt="Wildflowers">
+        </div>
+    </section>
+
+    <!-- ==================== الصفحة 5: البيوت البلاستيكية ==================== -->
+    <section id="page5" class="page-section">
+        <div class="title-box">
+            <h2>05. دليل البيوت البلاستيكية</h2>
+            <p>نصائح الخبراء لصيانة حديقتك</p>
+        </div>
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-body">
+                    <h4>التحكم في الحرارة</h4>
+                    <p>كيفية تهوية البيت البلاستيكي في الصيف الحارق للحفاظ على رطوبة النباتات.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <h4>نظام الري الذكي</h4>
+                    <p>استخدام علب الري المتوفرة في صندوق Flourish لسقي الجذور مباشرة.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <h4>مكافحة الآفات</h4>
+                    <p>طرق طبيعية للتخلص من الحشرات دون استخدام مواد كيميائية ضارة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== الصفحة 6: قائمة المهام ==================== -->
+    <section id="page6" class="page-section page-alt">
+        <div class="title-box">
+            <h2>06. قائمة المهام ودفتر النبات</h2>
+            <p>تابع تقدم عملك يوماً بيوم</p>
+        </div>
+        <div class="grid-3" style="grid-template-columns: 1fr 1fr;">
+            <div class="checklist-box">
+                <h4>قائمة تحقق شهر مارس 📅</h4>
+                <div class="checklist-item"><input type="checkbox" class="check-box"> تنظيف التربة القديمة.</div>
+                <div class="checklist-item"><input type="checkbox" class="check-box"> زراعة بذور الزهور البرية.</div>
+                <div class="checklist-item"><input type="checkbox" class="check-box"> فحص رطوبة البيت البلاستيكي.</div>
+                <div class="checklist-item"><input type="checkbox" class="check-box"> تقليم أغصان الأشجار الجافة.</div>
+            </div>
+            <div>
+                <h4>دفتر ملاحظات النبات 🗒️</h4>
+                <p>سجل هنا ملاحظاتك حول نمو نباتاتك هذا الأسبوع:</p>
+                <textarea class="diary-area" rows="6" placeholder="اليوم بدأت بذور الطماطم بالظهور..."></textarea>
+                <button class="submit-btn" style="margin-top: 10px;" onclick="alert('تم حفظ الملاحظة (محاكاة)')">حفظ الملاحظة</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== الصفحة 7: الأنشطة ==================== -->
+    <section id="page7" class="page-section">
+        <div class="title-box">
+            <h2>07. الأنشطة التفاعلية</h2>
+            <p>شاركنا شغفك بالبستنة</p>
+        </div>
+        <div class="grid-3">
+            <div class="service-item" style="text-align: center;">
+                <span style="font-size: 3rem;">📸</span>
+                <h4>مسابقات التصوير</h4>
+                <p>ارفع صور حديقتك المنزلية واربح جوائز شهرية.</p>
+            </div>
+            <div class="service-item" style="text-align: center;">
+                <span style="font-size: 3rem;">📊</span>
+                <h4>استطلاعات الرأي</h4>
+                <p>شارك في اختيار أنواع البذور للصناديق القادمة.</p>
+            </div>
+            <div class="service-item" style="text-align: center;">
+                <span style="font-size: 3rem;">💬</span>
+                <h4>محادثات مباشرة</h4>
+                <p>تقديم المشورة عبر الإنترنت مع خبراء زراعيين.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== الصفحة 8: الوظائف ==================== -->
+    <section id="page8" class="page-section page-alt">
+        <div class="title-box">
+            <h2>08. الوظائف والتخصصات</h2>
+            <p>انضم إلى فريق Gardens الخضر</p>
+        </div>
+        <table class="jobs-table">
+            <thead>
+                <tr><th>المسمى الوظيفي</th><th>التخصص المطلوب</th><th>نوع الدوام</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>مستشار زراعي رقمي</td><td>هندسة زراعية / علوم بيئة</td><td>عن بعد (Online)</td></tr>
+                <tr><td>منسق صناديق الاشتراك</td><td>إدارة أعمال / لوجستيات</td><td>دوام كامل</td></tr>
+                <tr><td>مصور محتوى نباتي</td><td>فنون بصرية / تصوير</td><td>عمل حر</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- ==================== الصفحة 9: المدونة ==================== -->
+    <section id="page9" class="page-section">
+        <div class="title-box">
+            <h2>09. مدونة Gardens الأسبوعية</h2>
+            <p>مقالات مختارة لزيادة معرفتك</p>
+        </div>
+        <div class="grid-3">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&q=80&w=400" alt="Blog 1">
+                <div class="card-body">
+                    <h5>سر النجاح في زراعة الأسطح</h5>
+                    <p>اكتشف كيف تحول سطح منزلك إلى غابة صغيرة من الخضروات...</p>
+                    <a href="#" onclick="return false;">اقرأ المزيد</a>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1416870213410-d9351579543e?auto=format&fit=crop&q=80&w=400" alt="Blog 2">
+                <div class="card-body">
+                    <h5>البذور العضوية vs المهجنة</h5>
+                    <p>ما الفرق بينهما وأيهما الأنسب لصحتك ولبيئتك؟</p>
+                    <a href="#" onclick="return false;">اقرأ المزيد</a>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e?auto=format&fit=crop&q=80&w=400" alt="Blog 3">
+                <div class="card-body">
+                    <h5>مستقبل الغذاء في المدن</h5>
+                    <p>كيف تساهم الحدائق المنزلية في تحقيق الأمن الغذائي المحلي.</p>
+                    <a href="#" onclick="return false;">اقرأ المزيد</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== الصفحة 10: اتصل بنا ==================== -->
+    <section id="page10" class="page-section page-alt">
+        <div class="title-box">
+            <h2>10. اتصل بنا والطلبات الخاصة</h2>
+            <p>نحن هنا لمساعدتكم دائماً</p>
+        </div>
+        <div class="contact-container">
+            <p style="margin-bottom: 20px; color: var(--primary); font-weight: 700;">* للشركات والهدايا المخصصة، يرجى تعبئة النموذج أدناه لترتيب الصناديق.</p>
+            <form onsubmit="alert('تم إرسال رسالتك، شكراً لتواصلك معنا'); return false;">
+                <div class="form-row">
+                    <div class="input-group">
+                        <label>الاسم</label>
+                        <input type="text" placeholder="اسمك الكامل">
+                    </div>
+                    <div class="input-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" placeholder="example@mail.com">
+                    </div>
+                </div>
+                <div class="input-group" style="margin-bottom: 20px;">
+                    <label>نوع الطلب</label>
+                    <select>
+                        <option>استفسار عن اشتراك</option>
+                        <option>صناديق هدايا للشركات</option>
+                        <option>مشكلة تقنية</option>
+                        <option>أخرى</option>
+                    </select>
+                </div>
+                <div class="input-group" style="margin-bottom: 20px;">
+                    <label>رسالتك</label>
+                    <textarea rows="4" placeholder="كيف يمكننا مساعدتك؟"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">إرسال الرسالة</button>
+            </form>
+        </div>
+    </section>
 
     <footer>
         <div class="footer-grid">
@@ -49,9 +389,9 @@
             <div class="footer-col">
                 <h4>روابط سريعة</h4>
                 <ul>
-                    <li><a href="index.html">الرئيسية</a></li>
-                    <li><a href="oddbox.html">المتجر</a></li>
-                    <li><a href="jobs.html">الوظائف</a></li>
+                    <li><a onclick="navigateTo('page1')">الرئيسية</a></li>
+                    <li><a onclick="navigateTo('page2')">المتجر</a></li>
+                    <li><a onclick="navigateTo('page8')">الوظائف</a></li>
                 </ul>
             </div>
             <div class="footer-col">
@@ -66,6 +406,53 @@
         </p>
     </footer>
 
-    <script src="js/main.js"></script>
+    <script>
+        // دالة التنقل بين الصفحات (داخل نفس الملف)
+        function navigateTo(pageId) {
+            // إخفاء جميع الصفحات
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active-page');
+            });
+            // إظهار الصفحة المطلوبة
+            const activePage = document.getElementById(pageId);
+            if (activePage) {
+                activePage.classList.add('active-page');
+                // تحديث الـ hash في الرابط بدون إعادة تحميل
+                window.location.hash = pageId;
+                // تمرير الصفحة إلى الأعلى
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // عند تحميل الصفحة، نتحقق من الـ hash لعرض الصفحة المناسبة
+        function loadPageFromHash() {
+            let hash = window.location.hash.substring(1); // إزالة علامة #
+            if (hash && document.getElementById(hash)) {
+                navigateTo(hash);
+            } else {
+                // الصفحة الافتراضية هي الرئيسية
+                navigateTo('page1');
+            }
+        }
+
+        // استماع لتغير الـ hash (عند الضغط على زر الرجوع أو التالي في المتصفح)
+        window.addEventListener('hashchange', loadPageFromHash);
+        
+        // تحميل الصفحة عند بدء التشغيل
+        loadPageFromHash();
+
+        // تأثير تغيير حجم الهيدر عند السكرول (لكل الصفحات)
+        window.onscroll = function() {
+            let header = document.querySelector('header');
+            if (window.pageYOffset > 50) {
+                header.style.padding = "10px 5%";
+                header.style.boxShadow = "0 5px 15px rgba(0,0,0,0.1)";
+            } else {
+                header.style.padding = "15px 5%";
+                header.style.boxShadow = "none";
+            }
+        };
+    </script>
+
 </body>
 </html>
